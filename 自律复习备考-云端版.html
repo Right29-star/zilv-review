@@ -335,8 +335,8 @@ button{font-family:inherit}
       <h1>期末自律复习工作台</h1>
       <div class="badge-row">
         <span class="badge">2026-2027 第一学期</span>
-        <span class="badge" id="planBadge">复习周期 12/19 - 1/3</span>
-        <span class="badge" id="examBadge">6 场考试 · 1/4 - 1/8</span>
+        <span class="badge" id="planBadge">复习周期 12/27 - 1/6</span>
+        <span class="badge" id="examBadge">5 场考试 · 1/4 - 1/6</span>
       </div>
       <p class="small" style="margin:6px 0 0">计划与考试数据来自《期末学习计划表》；知识点已按复习内容预置，题库可自行导入。未登录时记录只存本机浏览器，登录后自动同步到服务器并多设备共用。</p>
     </div>
@@ -708,36 +708,40 @@ button{font-family:inherit}
 </div>
 
 <script>
-/* SECTION: data (来自《期末学习计划表(5).xlsx》) */
+/* SECTION: data (来自《期末考试安排》和《期末复习计划》表格) */
 var EXAMS = [
-  {subject:"马克思主义基本原理", date:"2027-01-04", week:"周一", time:"08:00~09:40", room:"16#307D", seat:"26", building:"十六号教学楼", batch:"公共课统考"},
-  {subject:"大学物理E", date:"2027-01-05", week:"周二", time:"14:00~15:40", room:"8#508D", seat:"25", building:"八号教学楼", batch:"学院自主考试"},
-  {subject:"概率论与数理统计", date:"2027-01-06", week:"周三", time:"08:00~09:40", room:"9#阶2", seat:"79", building:"九号教学楼", batch:"学院自主考试"},
-  {subject:"离散数学", date:"2027-01-06", week:"周三", time:"14:00~15:40", room:"9#阶4", seat:"105", building:"九号教学楼", batch:"学院自主考试"},
-  {subject:"数据库原理", date:"2027-01-07", week:"周四", time:"10:00~11:40", room:"8#508D", seat:"26", building:"八号教学楼", batch:"学院自主考试"},
-  {subject:"计算机组成原理", date:"2027-01-08", week:"周五", time:"08:00~09:40", room:"8#508D", seat:"26", building:"八号教学楼", batch:"学院自主考试"}
+  {subject:"思想道德与法治", date:"2027-01-04", week:"周一", time:"10:10~11:50", room:"5#阶4D", seat:"65", building:"五号教学楼", batch:"公共课统考", note:""},
+  {subject:"大学英语（一）", date:"2027-01-04", week:"周一", time:"16:10~17:50", room:"1#西1201D", seat:"5", building:"一号教学楼", batch:"公共课统考", note:""},
+  {subject:"高等数学(一)A", date:"2027-01-05", week:"周二", time:"08:00~09:40", room:"8#503D", seat:"5", building:"八号教学楼", batch:"学院自主考试", note:"其他"},
+  {subject:"高级语言程序设计", date:"2027-01-05", week:"周二", time:"16:00~17:40", room:"8#504D", seat:"5", building:"八号教学楼", batch:"学院自主考试", note:""},
+  {subject:"计算思维导论", date:"2027-01-06", week:"周三", time:"16:00~17:40", room:"8#503D", seat:"5", building:"八号教学楼", batch:"学院自主考试", note:"其他"}
 ];
 
 var PLAN = [
-  {id:"t01", date:"2026-12-19", week:"周六", subject:"计算机组成原理", content:"复习数据表示、运算器与存储器结构", hours:4, priority:"中"},
-  {id:"t02", date:"2026-12-20", week:"周日", subject:"计算机组成原理", content:"练习指令系统与CPU章节题，回顾错题", hours:4, priority:"中"},
-  {id:"t03", date:"2026-12-21", week:"周一", subject:"数据库原理", content:"复习SQL语句、关系模式与范式", hours:4, priority:"中"},
-  {id:"t04", date:"2026-12-22", week:"周二", subject:"数据库原理", content:"练习事务与综合设计题，做模拟题", hours:4, priority:"中"},
-  {id:"t05", date:"2026-12-23", week:"周三", subject:"离散数学", content:"复习命题逻辑、谓词逻辑与集合论", hours:4, priority:"中"},
-  {id:"t06", date:"2026-12-24", week:"周四", subject:"离散数学", content:"练习图论与代数系统，总结证明题套路", hours:4, priority:"中"},
-  {id:"t07", date:"2026-12-25", week:"周五", subject:"概率论与数理统计", content:"复习随机变量、常见分布与数字特征", hours:4, priority:"中"},
-  {id:"t08", date:"2026-12-26", week:"周六", subject:"概率论与数理统计", content:"练习假设检验与参数估计典型例题", hours:4, priority:"中"},
-  {id:"t09", date:"2026-12-27", week:"周日", subject:"大学物理E", content:"复习力学与电磁学核心公式，重推重点公式推导", hours:4, priority:"中"},
-  {id:"t10", date:"2026-12-28", week:"周一", subject:"大学物理E", content:"做课后习题与历年题，整理错题", hours:4, priority:"中"},
-  {id:"t11", date:"2026-12-29", week:"周二", subject:"马克思主义基本原理", content:"通读教材，梳理唯物论/辩证法/认识论/唯物史观知识框架", hours:4, priority:"中"},
-  {id:"t12", date:"2026-12-30", week:"周三", subject:"马克思主义基本原理", content:"背诵高频考点，做历年真题与选择题", hours:4, priority:"中"},
-  {id:"t13", date:"2026-12-31", week:"周四", subject:"机动", content:"总复习机动日：查漏补缺，重点回顾薄弱章节", hours:4, priority:"高"},
-  {id:"t14", date:"2027-01-01", week:"周五", subject:"机动", content:"总复习机动日：做套题模拟，限时训练", hours:4, priority:"高"},
-  {id:"t15", date:"2027-01-02", week:"周六", subject:"机动", content:"总复习机动日：回顾全部错题本", hours:4, priority:"高"},
-  {id:"t16", date:"2027-01-03", week:"周日", subject:"机动", content:"考前热身：过一遍各科高频考点与公式，早睡调整状态", hours:4, priority:"高"}
+  {id:"t01", date:"2026-12-27", week:"周日", subject:"高等数学(一)A", content:"函数与极限：概念梳理+典型例题", hours:3, priority:"中"},
+  {id:"t02", date:"2026-12-27", week:"周日", subject:"大学英语（一）", content:"Unit1-3 词汇复习", hours:2, priority:"中"},
+  {id:"t03", date:"2026-12-28", week:"周一", subject:"高等数学(一)A", content:"导数与微分：公式记忆+习题精练", hours:3, priority:"中"},
+  {id:"t04", date:"2026-12-28", week:"周一", subject:"计算思维导论", content:"课件第1-3章通读", hours:2, priority:"中"},
+  {id:"t05", date:"2026-12-29", week:"周二", subject:"高等数学(一)A", content:"中值定理与导数应用", hours:3, priority:"中"},
+  {id:"t06", date:"2026-12-29", week:"周二", subject:"高级语言程序设计", content:"基础语法与数据类型复盘", hours:2, priority:"中"},
+  {id:"t07", date:"2026-12-30", week:"周三", subject:"高等数学(一)A", content:"不定积分与定积分计算", hours:3, priority:"中"},
+  {id:"t08", date:"2026-12-30", week:"周三", subject:"大学英语（一）", content:"Unit4-6 词汇+语法", hours:2, priority:"中"},
+  {id:"t09", date:"2026-12-31", week:"周四", subject:"高等数学(一)A", content:"定积分应用+错题回顾", hours:3, priority:"中"},
+  {id:"t10", date:"2026-12-31", week:"周四", subject:"高级语言程序设计", content:"循环/函数/数组编程题练习", hours:2, priority:"中"},
+  {id:"t11", date:"2027-01-01", week:"周五", subject:"思想道德与法治", content:"绪论至第二章 知识点梳理", hours:3, priority:"中"},
+  {id:"t12", date:"2027-01-01", week:"周五", subject:"计算思维导论", content:"第4-6章通读", hours:2, priority:"中"},
+  {id:"t13", date:"2027-01-02", week:"周六", subject:"思想道德与法治", content:"第三章至第五章 背诵记忆", hours:3, priority:"中"},
+  {id:"t14", date:"2027-01-02", week:"周六", subject:"大学英语（一）", content:"阅读理解专项练习", hours:2, priority:"中"},
+  {id:"t15", date:"2027-01-03", week:"周日", subject:"思想道德与法治", content:"全部章节串讲+重点背诵", hours:3, priority:"中"},
+  {id:"t16", date:"2027-01-03", week:"周日", subject:"大学英语（一）", content:"作文模板+听力练习", hours:2, priority:"中"},
+  {id:"t17", date:"2027-01-04", week:"周一", subject:"高等数学(一)A", content:"考前翻看笔记与错题", hours:2, priority:"高"},
+  {id:"t18", date:"2027-01-04", week:"周一", subject:"高级语言程序设计", content:"真题模拟演练", hours:2, priority:"高"},
+  {id:"t19", date:"2027-01-05", week:"周二", subject:"高等数学(一)A", content:"上午考试后休整；傍晚对答案复盘", hours:1, priority:"中"},
+  {id:"t20", date:"2027-01-05", week:"周二", subject:"高级语言程序设计", content:"考前最后串讲", hours:1.5, priority:"高"},
+  {id:"t21", date:"2027-01-06", week:"周三", subject:"计算思维导论", content:"考前知识点速览+例题回顾", hours:2, priority:"高"}
 ];
 
-var SUBJECTS = ["计算机组成原理","数据库原理","离散数学","概率论与数理统计","大学物理E","马克思主义基本原理"];
+var SUBJECTS = ["高等数学(一)A","大学英语（一）","高级语言程序设计","计算思维导论","思想道德与法治"];
 var HABITS = ["睡眠满 7 小时","学习时段手机放远","完成当日计划任务","整理错题 / 疑点","主动回顾而非被动重读","复盘今日 1 分钟"];
 var QUOTES = [
   "不要凭状态好坏决定学不学，按计划表执行，状态会跟上节奏。",
@@ -750,7 +754,7 @@ var QUOTES = [
 ];
 
 /* SECTION: storage */
-var KEY = "qimo-zilv-2026-v1";
+var KEY = "qimo-zilv-2026-v2";
 var state = load();
 function load(){
   try{
@@ -876,7 +880,7 @@ function renderHero(){
   $("cdLab").textContent = d === 0 ? ("正在考：" + next.subject) : ("距 " + next.subject + "（" + mdLabel(next.date) + "）还有 天");
   var left = 0;
   for(var j=0;j<EXAMS.length;j++){ if(daysBetween(td, EXAMS[j].date) >= 0){ left++; } }
-  $("examBadge").textContent = "剩余 " + left + " 场考试 · 1/4 - 1/8";
+  $("examBadge").textContent = "剩余 " + left + " 场考试 · 1/4 - 1/6";
 }
 function weekName(dateStr){
   var w = ["周日","周一","周二","周三","周四","周五","周六"];
@@ -909,10 +913,10 @@ function renderToday(){
     var gap = el("div");
     if(before > 0){
       gap.appendChild(txt(el("div","tt-subject"), "距离复习计划开始还有 " + before + " 天"));
-      gap.appendChild(txt(el("div","tt-content"), "计划 12 月 19 日启动，共 16 天、每天 4 小时。现在可以先做两件事：把各科教材与历年题找齐，把手机娱乐 App 挪出主屏。"));
+      gap.appendChild(txt(el("div","tt-content"), "计划 12 月 27 日启动，共 " + PLAN.length + " 项复习任务。现在可以先做两件事：把各科教材与历年题找齐，把手机娱乐 App 挪出主屏。"));
     }else{
       gap.appendChild(txt(el("div","tt-subject"), "今天没有安排任务"));
-      gap.appendChild(txt(el("div","tt-content"), "计划已排到 1 月 3 日。若某天临时有事，可在下方清单里自己补一项，别把进度丢掉。"));
+      gap.appendChild(txt(el("div","tt-content"), "计划已排到 1 月 6 日。若某天临时有事，可在下方清单里自己补一项，别把进度丢掉。"));
     }
     box.appendChild(gap);
     return;
@@ -1337,7 +1341,7 @@ function addKP(){
   save(); renderKnowledge(); renderStats(); toast("已加入知识点库");
 }
 function importKP(){
-  var raw = window.prompt("批量导入知识点：一行一条，用竖线分隔「科目|名称|内容」。\n例：离散数学|德摩根律|¬(p∧q) ≡ ¬p∨¬q");
+  var raw = window.prompt("批量导入知识点：一行一条，用竖线分隔「科目|名称|内容」。\n例：高等数学(一)A|微积分基本定理|若 f 连续，则积分上限函数的导数等于 f(x)");
   if(!raw) return;
   var lines = raw.split(/\r?\n/), ok = 0, bad = 0;
   lines.forEach(function(line){
@@ -1638,7 +1642,7 @@ function bankText(){
   return out.join("\n");
 }
 function fillDemo(){
-  $("impSubject").value = "计算机组成原理";
+  $("impSubject").value = "高等数学(一)A";
   $("impText").value = [
     "选择|冯·诺依曼体系结构的核心思想是|A.采用十进制数|B.存储程序并按地址顺序执行|C.以存储器为中心|D.指令与数据不能同存|B|核心是「存储程序」，指令和数据都以二进制并存于存储器",
     "选择|关于Cache，下列说法正确的是|A.Cache容量越大命中率一定越高|B.Cache用主存地址直接索引|C.命中率主要取决于容量与替换算法|D.Cache一般用DRAM实现|C|Cache通常用SRAM，命中率取决于容量、映射与替换策略",
