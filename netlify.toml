@@ -2,11 +2,11 @@
 #
 # 免费档：$0、注册与部署都不要求信用卡；超额只会暂停服务，不会扣费。
 # 页面走静态托管（dist/index.html），账号与进度走 netlify/functions 下的后端函数，
-# 数据存在外部 Postgres（Neon 免费库）里，容器销毁也不会丢数据。
+# 数据存在 Netlify 内置数据库（Postgres）里，容器销毁也不会丢数据。
+# 表结构由 netlify/database/migrations 下的 SQL 在每次部署时自动应用。
 
 [build]
-  # 静态首页 dist/index.html 已随代码提交，这里跑一条极轻的同步脚本，
-  # 页面没变时它会直接跳过，不改动内容。
+  # 把仓库根目录的页面复制成 dist/index.html（dist 不入库，每次构建生成）。
   command = "node server/tools/netlify_build.js"
   publish = "dist"
 
@@ -16,9 +16,6 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  node_version = "22"
-  # 数据库驱动随函数打包；pg 的可选原生模块用不到，排除以免 esbuild 报错。
-  external = ["pg-native"]
 
 # 注意：这里不写 /api/* 的 redirects。
 # 接口由函数文件里的 config.path = ["/api/*"] 直接接管，

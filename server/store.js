@@ -2,9 +2,13 @@
 /*
  * 数据存储抽象层 —— 同一套异步接口，两种后端：
  *   1) SQLite（本机，零依赖，node:sqlite）—— 默认
- *   2) Postgres（云端持久，走 DATABASE_URL）—— 部署到 Render + Neon 时自动启用
+ *   2) Postgres（云端持久）—— 自备连接串 DATABASE_URL，或 Netlify 内置数据库
  *
- * 选择规则：环境变量 DATABASE_URL 存在且非空 → Postgres；否则 → SQLite。
+ * 选择规则：
+ *   DATABASE_URL 非空            → 该连接串指向的 Postgres（Render + Neon 等），启动时自动建表
+ *   opts.netlifyDatabase 为真     → Netlify 内置数据库，连接由平台注入；
+ *                                  表结构由 netlify/database/migrations 在部署时创建
+ *   其余                          → SQLite
  * 上层只认 store.xxx(...) 的异步返回，不感知底层差异。
  *
  * 列类型注意：PG 的 BIGINT/BIGSERIAL 会以字符串返回，所有数值列在使用处都用
@@ -127,6 +131,12 @@ async function createStore(opts) {
     });
     await pool.query(SCHEMA_PG);          /* 建表（幂等） */
     return pgBackend(pool);
+  }
+
+  if (opts.netlifyDatabase) {
+    /* 取不到连接时直接抛错，不退回 SQLite：函数容器随时回收，写进临时目录的账号会丢 */
+    const { getDatabase } = require("@netlify/database");
+    return pgBackend(getDatabase().pool);
   }
 
   /* 本机：SQLite（内置，零第三方依赖） */
