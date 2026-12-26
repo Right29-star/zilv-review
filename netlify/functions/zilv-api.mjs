@@ -7,8 +7,9 @@
  * 运行环境说明：
  *   - Netlify 免费档注册与部署都不需要信用卡，超额只会暂停服务不会扣费。
  *   - 页面本身由 Netlify 静态托管（dist/index.html），函数只处理 /api/*。
- *   - 函数容器随时会被冻结回收，所以数据必须放在外部 Postgres（Neon 免费库），
- *     通过环境变量 DATABASE_URL 注入；缺串时会退回临时目录 SQLite 并如实上报后端类型。
+ *   - 函数容器随时会被冻结回收，所以数据放在 Netlify 内置数据库（Postgres），
+ *     连接由平台自动注入，不需要填连接串；表结构见 netlify/database/migrations。
+ *   - 若设置了 DATABASE_URL，则改用该外部 Postgres。
  */
 
 /*
@@ -76,7 +77,7 @@ let booting = null;
 function boot() {
   if (!booting) {
     booting = storeMod
-      .createStore({ dataDir: process.env.LAMBDA_TMP_DIR || "/tmp" })
+      .createStore({ netlifyDatabase: true })
       .then(function (store) {
         const ai = createAi ? createAi({
           apiKey: process.env.AI_API_KEY || process.env.DASHSCOPE_API_KEY || "",
@@ -114,8 +115,8 @@ export default async function handler(request) {
     app = await boot();
   } catch (e) {
     const msg = String((e && e.message) || e);
-    const hint = /DATABASE_URL|connection|ECONN|timeout|getaddrinfo/i.test(msg)
-      ? "数据库连不上，请检查 Netlify 环境变量 DATABASE_URL 是否已填、外部库是否处于休眠"
+    const hint = /database|connection|ECONN|timeout|getaddrinfo/i.test(msg)
+      ? "数据库连不上，请稍后重试；若持续出现，请检查 Netlify 数据库状态（或自行设置的 DATABASE_URL）"
       : "服务初始化失败";
     return new Response(
       JSON.stringify({ error: hint, detail: msg.slice(0, 200) }),
